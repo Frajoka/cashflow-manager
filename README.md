@@ -1,56 +1,72 @@
 # CashFlow Manager
 
-> 🚧 **Work in Progress (W.I.P.)** — The project is under development.
+> Work in progress: the project is under active development.
 
-## 📖 Overview
+## Overview
 
-A full-stack cash flow manager for store operations. The planned system consists of a locally running website, a REST API built with Node.js and Express, a dashboard for cash register and stock operations, and a PostgreSQL database.
+CashFlow Manager is a full-stack system for local store operations. It will
+use Node.js and Express for the REST API, PostgreSQL for persistence, and
+HTML, CSS and vanilla JavaScript for the web interface.
 
-## 🧱 System Scope
+## Project Structure
 
-### ⚙️ REST API and Website
+```text
+├── backend/
+│   ├── src/
+│   │   ├── config/       # Application configuration
+│   │   ├── controllers/  # Request handlers
+│   │   ├── routes/       # REST API routes
+│   │   ├── app.js        # Express application setup
+│   │   └── server.js     # HTTP server initialization
+│   ├── tests/
+│   │   └── api/          # API tests
+│   └── package.json      # Backend dependencies and scripts
+├── frontend/
+│   ├── public/
+│   │   ├── index.html    # Web page structure
+│   │   ├── styles.css    # Interface styles
+│   │   └── app.js        # Vanilla JavaScript behavior
+│   └── tests/
+│       └── web/          # Web interface tests
+├── database/
+│   ├── schema.sql        # PostgreSQL table structure
+│   └── seed.sql          # Initial development data
+├── .env.example          # Environment variable template
+├── .gitignore            # Git ignored files
+└── README.md             # Project documentation
+```
 
-The plan calls for a REST API implemented with Node.js and Express, with the website running locally over HTTP.
+- `backend/` contains the REST API and server-side code.
+- `backend/src/` contains the configuration, controllers, routes and server entry files.
+- `backend/tests/api/` contains automated API tests.
+- `frontend/` contains the static HTML, CSS and JavaScript interface.
+- `frontend/tests/web/` contains automated web interface tests.
+- `database/` contains PostgreSQL schema and seed scripts.
 
-### 🖥️ Dashboard
+## Getting Started
 
-The dashboard is planned to let user:
+The application is not runnable yet. When implementation begins:
+
+1. Copy `.env.example` to `.env` and configure the local values.
+2. Install backend dependencies with `npm install --prefix backend`.
+3. Start PostgreSQL and add the database configuration to `.env`.
+4. Start the API from the `backend` directory.
+
+## Planned Features
 
 - Open and close the cash register.
-- Add products to stock.
-- Sell products.
-- Check product quantities in stock.
-- Edit products in stock.
+- Register, update and list products.
+- Track product quantities.
+- Record product sales.
+- Manage workers.
+- Create and complete buy orders.
+- View stock and operational reports.
 
-### 🗄️ Database
+## Roadmap
 
-The planned PostgreSQL database will cover stock, workers, and buy orders, whether finished or unfinished.
-
-## 🗺️ Roadmap
-
-### 1. ⚙️ REST API and Local Website
-
-- [ ] Implement the REST API with Node.js and Express.
-- [ ] Make the website available locally over HTTP.
-
-### 2. 🗄️ PostgreSQL Database
-
-- [ ] Set up PostgreSQL for the project.
-- [ ] Store the planned data for stock, workers, and buy orders.
-- [ ] Represent buy orders in both finished and unfinished states.
-
-### 3. 🖥️ Dashboard Operations
-
-- [ ] Add the ability to open and close the cash register.
-- [ ] Add products to stock and edit products already in stock.
-- [ ] Show product quantities in stock.
-- [ ] Support selling products.
-
-### 4. 🔗 Full-Stack Workflows
-
-- [ ] Connect the dashboard operations to the REST API.
-- [ ] Use the PostgreSQL data for the stock, worker, and buy-order scope.
-
-## 🤖 Documentation Note
-
-GitHub Copilot in Visual Studio Code was used as an aid in writing this README.
+- [ ] Implement the Express REST API.
+- [ ] Configure PostgreSQL schema and seed data.
+- [ ] Implement authentication and authorization.
+- [ ] Implement the web dashboard.
+- [ ] Connect dashboard workflows to the API.
+- [ ] Add unit and integration test suites.
