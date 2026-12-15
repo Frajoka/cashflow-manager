@@ -17,6 +17,61 @@
         <br>
         <button id="loginButton" onclick="login()">Login</button>
     </div>
+    <div class="dashboard-container">
+      <header>
+        <h1>Dashboard</h1>
+        <p>Monitor store operations and access key workflows.</p>
+      </header>
+      <!--TODO
+      Information goes here
+      session id, user name, role of user, a clock, current balance-->
+      <section aria-labelledby="session-heading">
+        <h2 id="session-heading">Cash Register</h2>
+        <dl>
+          <div>
+            <dt>Current Session</dt>
+            <dd>—</dd>
+          </div>
+          <div>
+            <dt>Operator</dt>
+            <dd>—</dd>
+          </div>
+          <div>
+            <dt>Role</dt>
+            <dd>—</dd>
+          </div>
+          <div>
+            <dt>Current Balance</dt>
+            <dd>—</dd>
+          </div>
+        </dl>
+        <button type="button">Open Register</button>
+        <button type="button">Close Register</button>
+      </section>
+      <hr>
+      <section aria-labelledby="operations-heading">
+        <h2 id="operations-heading">Operations</h2>
+        <h3>Products &amp; Inventory</h3>
+        <button type="button">Find Product</button>
+        <button type="button">View Inventory</button>
+        <button type="button">Add Product</button>
+        <button type="button">Update Product</button>
+        <h3>Sales</h3>
+        <button type="button">Process Sale</button>
+        <button type="button">Sales History</button>
+        <button type="button">Operational Reports</button>
+      </section>
+      <!--Now on ADMIN ONLY-->
+      <div class="admin-only-container">
+        <h2>Administration</h2>
+        <button type="button">View Active Sessions</button>
+        <button type="button">Manage Staff</button>
+        <h3>Purchase Orders</h3>
+        <button type="button">Create Purchase Order</button>
+        <button type="button">Update Purchase Order</button>
+        <button type="button">Complete Purchase Order</button>
+      </div>
+    </div>
     <script src="./app.js"></script>
   </body>
 </html>

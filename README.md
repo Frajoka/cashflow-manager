@@ -78,3 +78,5 @@ web interface, with tests for the complete workflow.
   stock.
 - [ ] **Sales overview** — show sales history and operational summaries.
 - [ ] **Purchase orders** — create orders and receive products into stock.
+
+This project was developed with the assistance of the VS Code AI agent.

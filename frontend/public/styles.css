@@ -86,6 +86,10 @@ body {
   outline-offset: 3px;
 }
 
+.dashboard-container{
+  display: none;
+}
+
 @media (max-width: 24rem) {
   .login-container {
     padding: 1.5rem;
