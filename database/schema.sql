@@ -29,6 +29,7 @@ CREATE TABLE products(
 CREATE TABLE transactions(
     id SERIAL PRIMARY KEY,
     session_id INTEGER REFERENCES sessions(id),
+    timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     payment_method VARCHAR(20) NOT NULL DEFAULT 'CASH' CHECK (payment_method IN ('CASH', 'CREDIT_CARD', 'DEBIT_CARD', 'PIX')),
     product_id INTEGER REFERENCES products(id),
     quantity INTEGER NOT NULL,
