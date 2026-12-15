@@ -13,8 +13,8 @@ CREATE TABLE sessions(
     id SERIAL PRIMARY KEY,
     user_id INTEGER REFERENCES users(id),
     opened_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    closed_at TIMESTAMP,
-    closing_balance NUMERIC(10, 2),
+    closed_at TIMESTAMP DEFAULT NULL,
+    closing_balance NUMERIC(10, 2) DEFAULT NULL,
     is_closed BOOLEAN NOT NULL DEFAULT FALSE
 );
 

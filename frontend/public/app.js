@@ -16,6 +16,4 @@ async function login() {
         headers:headers,
         body:JSON.stringify(body)
     });
-
-    alert(response.status == 200);
 }

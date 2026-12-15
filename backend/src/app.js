@@ -53,12 +53,20 @@ app.post("/login", async (req, res) => {
     
     var user = result.rows[0];
 
-    //TODO: Turn user active
+    result = await pool.query("INSERT INTO sessions (user_id) VALUES ($1) RETURNING *",[user.id])
 
-    //TODO: send only name, username, role
-    res.status(200).json(user);
+    var session = result.rows[0];
 
-    console.log("SENT user id:",user.id,"to CLIENT ---", req.socket.remoteAddress.replace('::ffff:', ''));
+    res.status(200).json({
+        user: {
+            name: user.name,
+            username: user.username,
+            role: user.role
+        },
+        session: session
+    });
+
+    console.log("SENT user id:",user.id,"and opened session id:",session.id,"to CLIENT ---", req.socket.remoteAddress.replace('::ffff:', ''));
 });
 
 
