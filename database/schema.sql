@@ -1,4 +1,4 @@
-DROP TABLE IF EXISTS users, sessions CASCADE;
+DROP TABLE IF EXISTS users, sessions, products, transactions CASCADE;
 
 CREATE TABLE users(
     id SERIAL PRIMARY KEY,

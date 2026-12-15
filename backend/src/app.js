@@ -1,6 +1,8 @@
 import express from 'express';
 import fs from 'fs';
 import { Pool } from 'pg';
+import bcrypt from 'bcrypt';
+
 
 const app = express();
 
@@ -14,11 +16,11 @@ app.use(express.urlencoded({ extended: true }));
 //THE GETS
 //index.html
 app.get("/", (req, res) => {
-    var index=fs.readFileSync("../frontend/public/login.html", "utf8");
+    var index=fs.readFileSync("../frontend/public/index.html", "utf8");
 
     res.status(200).type("text/html").send(index);
 
-    console.log("SENT index.html to CLIENT ---", req.socket.remoteAddress.split(":")[3])
+    console.log("SENT index.html to CLIENT ---", req.socket.remoteAddress.replace('::ffff:', ''));
 });
 
 //app.js
@@ -27,7 +29,7 @@ app.get("/app.js", (req, res) => {
 
     res.status(200).type("application/javascript").send(javascript);
 
-    console.log("SENT app.js to CLIENT ---", req.socket.remoteAddress.split(":")[3])
+    console.log("SENT app.js to CLIENT ---", req.socket.remoteAddress.replace('::ffff:', ''));
 });
 
 //styles.css
@@ -36,18 +38,27 @@ app.get("/styles.css", (req, res) => {
 
     res.status(200).type("text/css").send(stylesheet);
 
-    console.log("SENT styles.css to CLIENT ---", req.socket.remoteAddress.split(":")[3])
+    console.log("SENT styles.css to CLIENT ---", req.socket.remoteAddress.replace('::ffff:', ''));
 });
 
 //THE POSTS
-app.post("/login", (req, res) => {
-    var {username, password} = req.body;
+//LOGIN SYSTEM
+app.post("/login", async (req, res) => {
 
-    console.log(username, password);
+    //TODO: implement hash in password for information security
+    var result = await pool.query("SELECT * FROM users WHERE username=$1 AND password_hash=$2", [req.body.username, req.body.password]);
+
+    if (result.rows.length === 0)
+        return res.status(401).json({error:"Invalid username or password!"});
     
-    var index=fs.readFileSync("../frontend/public/dashboard.html", "utf8");
+    var user = result.rows[0];
 
-    res.status(200).type("text/html").send(index);
+    //TODO: Turn user active
+
+    //TODO: send only name, username, role
+    res.status(200).json(user);
+
+    console.log("SENT user id:",user.id,"to CLIENT ---", req.socket.remoteAddress.replace('::ffff:', ''));
 });
 
 
