@@ -64,9 +64,17 @@ The application is not runnable yet. When implementation begins:
 
 ## Roadmap
 
-- [ ] Implement the Express REST API.
-- [ ] Configure PostgreSQL schema and seed data.
-- [ ] Implement authentication and authorization.
-- [ ] Implement the web dashboard.
-- [ ] Connect dashboard workflows to the API.
-- [ ] Add unit and integration test suites.
+Each item is a vertical slice delivered from PostgreSQL through the API to the
+web interface, with tests for the complete workflow.
+
+- [ ] **Database connection** — configure PostgreSQL access and show connection
+  status in the interface.
+- [ ] **User access** — support sign-in and role-based access across the
+  database, API, and interface.
+- [ ] **Cash sessions** — open and close a register session and show its status
+  and closing summary.
+- [ ] **Product catalog** — create, list, and update products and stock.
+- [ ] **Checkout** — build a cart, accept payment, record sales, and update
+  stock.
+- [ ] **Sales overview** — show sales history and operational summaries.
+- [ ] **Purchase orders** — create orders and receive products into stock.

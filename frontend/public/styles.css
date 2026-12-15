@@ -1,1 +1,93 @@
-/* Estilos base da interface web. */
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #17211d;
+  background: #f2f6f3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  min-height: 100vh;
+  margin: 0;
+  padding: 1.5rem;
+  place-items: center;
+}
+
+.login-container {
+  width: min(100%, 24rem);
+  padding: 2rem;
+  border: 1px solid #dce7df;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 1rem 2.5rem rgb(28 54 39 / 10%);
+}
+
+.login-container h1 {
+  margin: 0 0 1.5rem;
+  color: #145c3b;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.login-container label {
+  display: block;
+  margin: 1rem 0 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.login-container input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #bdcbc1;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.login-container input::placeholder {
+  color: #728078;
+}
+
+.login-container input:focus-visible {
+  border-color: #16834f;
+  outline: 3px solid rgb(22 131 79 / 18%);
+  outline-offset: 1px;
+}
+
+.login-container button {
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: 1.5rem;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #16834f;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  transition: background-color 150ms ease;
+}
+
+.login-container button:hover {
+  background: #116b40;
+}
+
+.login-container button:focus-visible {
+  outline: 3px solid #145c3b;
+  outline-offset: 3px;
+}
+
+@media (max-width: 24rem) {
+  .login-container {
+    padding: 1.5rem;
+  }
+}
