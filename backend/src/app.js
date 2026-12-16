@@ -73,5 +73,19 @@ app.post("/login", async (req, res) => {
     console.log("SENT user id:",user.id,"and opened session id:",session.id,"to CLIENT ---", req.socket.remoteAddress.replace('::ffff:', ''));
 });
 
+//Close Session
+app.post("/close", async (req,res)=>{
+    var result=await pool.query("UPDATE sessions SET is_closed = TRUE, closing_balance = $1, closed_at = CURRENT_TIMESTAMP WHERE id = $2 RETURNING *",[req.body.balance,req.body.session_id]);
+    
+    if(result.rows.length===0)
+        return res.status(401).json({error:"Session doesn't exist!"});
+
+    var session = result.rows[0];
+
+    res.status(200).json(session);
+
+    console.log("CLOSED session id:",session.id,"from CLIENT ---", req.socket.remoteAddress.replace('::ffff:', ''));
+});
+
 
 export default app;
