@@ -10,44 +10,25 @@
     <div class="login-container">
         <h1>Login</h1>
         <label>Username</label>
-        <input type="text" name="username" placeholder="Enter your username">
+        <input type="text" name="username" placeholder="Enter your username" autocapitalize="none" autocorrect="off">
         <br>
         <label>Password</label>
-        <input type="password" name="password" placeholder="Enter your password">
+        <input type="password" name="password" placeholder="Enter your password" autocapitalize="none" autocorrect="off">
         <br>
         <button id="loginButton" onclick="login()">Login</button>
     </div>
     <div class="dashboard-container">
       <header>
         <h1>Dashboard</h1>
-        <p>Monitor store operations and access key workflows.</p>
+        <div class="session_info">
+          <p>Operator:        <span id="user-name"></span></p>
+          <p>Session:         <span id="session-id"></span></p>
+          <p>Opened at:       <span id="opened-at"></span></p>
+          <p>Current Balance: <span id="balance"></span></p>
+          <p>Current Time:    <span id="time"></span></p>
+        </div>
+        <button id="closeButton" onclick="closeRegister()">Close Register</button>
       </header>
-      <!--TODO
-      Information goes here
-      session id, user name, role of user, a clock, current balance-->
-      <section aria-labelledby="session-heading">
-        <h2 id="session-heading">Cash Register</h2>
-        <dl>
-          <div>
-            <dt>Current Session</dt>
-            <dd>—</dd>
-          </div>
-          <div>
-            <dt>Operator</dt>
-            <dd>—</dd>
-          </div>
-          <div>
-            <dt>Role</dt>
-            <dd>—</dd>
-          </div>
-          <div>
-            <dt>Current Balance</dt>
-            <dd>—</dd>
-          </div>
-        </dl>
-        <button type="button">Open Register</button>
-        <button type="button">Close Register</button>
-      </section>
       <hr>
       <section aria-labelledby="operations-heading">
         <h2 id="operations-heading">Operations</h2>
@@ -59,7 +40,6 @@
         <h3>Sales</h3>
         <button type="button">Process Sale</button>
         <button type="button">Sales History</button>
-        <button type="button">Operational Reports</button>
       </section>
       <!--Now on ADMIN ONLY-->
       <div class="admin-only-container">
