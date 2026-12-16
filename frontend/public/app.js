@@ -25,8 +25,30 @@ async function login() {
         return;
     }
 
-    //Sets dashboard visible
-    document.querySelector(".dashboard-container").style.display="inline-block";
-    document.querySelector(".login-container").style.display="none";
-}
+async function closeRegister(){
+    var headers = {
+        "accept": "application/json",
+        "content-type": "application/json"
+    };
+    var body = {
+        session_id:session.id,
+        balance: session.closing_balance
+    };
+    var response = await fetch("/close", {
+        "method": "POST",
+        headers:headers,
+        body:JSON.stringify(body)
+    });
 
+    var data = await response.json();
+
+    if(!response.ok){
+        alert(data.error);
+        return;
+    }
+
+    sessionStorage.clear();
+    user=session=null;
+
+    showLogin();
+}
