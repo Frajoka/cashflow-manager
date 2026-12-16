@@ -69,6 +69,16 @@ async function login() {
         return;
     }
 
+    user=data.user;
+    session=data.session;
+
+    //Save user and session information
+    sessionStorage.setItem('user', JSON.stringify(user));
+    sessionStorage.setItem('session', JSON.stringify(session));
+
+    showDashboard();
+}
+
 async function closeRegister(){
     var headers = {
         "accept": "application/json",
