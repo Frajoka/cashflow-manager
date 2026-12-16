@@ -2,6 +2,50 @@
 var username_input=document.querySelector("input[name='username']");
 var password_input=document.querySelector("input[name='password']");
 
+var user=null;
+var session=null;
+
+var clockInterval = setInterval(()=>{document.querySelector("#time").textContent=new Date().toLocaleTimeString();},1000);
+
+//METHODS
+//Update session infos
+function updateInfos(){
+    document.querySelector("#user-name").textContent=user.name;
+    document.querySelector("#session-id").textContent=session.id;
+    document.querySelector("#opened-at").textContent=new Date(session.opened_at).toLocaleTimeString();
+    document.querySelector("#balance").textContent=session.closing_balance.toFixed(2);
+}
+
+//Sets dashboard visible and hides login
+function showDashboard(){
+    document.querySelector(".dashboard-container").style.display="inline-block";
+    document.querySelector(".login-container").style.display="none";
+
+    updateInfos();
+
+    if(user.role == "ADMIN") 
+        document.querySelector(".admin-only-container").style.display="inline-block";
+    else
+        document.querySelector(".admin-only-container").style.display="none";
+}
+
+//Sets dashboard hidden and shows login
+function showLogin(){
+    document.querySelector(".dashboard-container").style.display="none";
+    document.querySelector(".login-container").style.display="inline-block";
+}
+
+
+//Checks if already logged in
+window.onload = () => {
+    user = JSON.parse(sessionStorage.getItem('user'));
+    session = JSON.parse(sessionStorage.getItem('session'));
+    if(user && session)
+        showDashboard();
+    else
+        showLogin();
+}
+
 //Login function
 async function login() {
     var headers = {
