@@ -63,7 +63,11 @@ app.post("/login", async (req, res) => {
             username: user.username,
             role: user.role
         },
-        session: session
+        session: {
+            id:session.id,
+            opened_at:session.opened_at,
+            closing_balance:0
+        }
     });
 
     console.log("SENT user id:",user.id,"and opened session id:",session.id,"to CLIENT ---", req.socket.remoteAddress.replace('::ffff:', ''));
