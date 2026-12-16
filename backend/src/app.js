@@ -51,6 +51,9 @@ app.post("/login", async (req, res) => {
     if (result.rows.length === 0)
         return res.status(401).json({error:"Invalid username or password!"});
     
+    if (!result.rows[0].active)
+        return res.status(401).json({error:"User no longer active!"});
+    
     var user = result.rows[0];
 
     result = await pool.query("INSERT INTO sessions (user_id) VALUES ($1) RETURNING *",[user.id])
