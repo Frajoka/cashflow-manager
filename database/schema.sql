@@ -1,4 +1,4 @@
-DROP TABLE IF EXISTS users, sessions, products, transactions CASCADE;
+DROP TABLE IF EXISTS users, sessions, products, transaction_item,transactions CASCADE;
 
 CREATE TABLE users(
     id SERIAL PRIMARY KEY,
@@ -31,7 +31,13 @@ CREATE TABLE transactions(
     session_id INTEGER REFERENCES sessions(id),
     timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     payment_method VARCHAR(20) NOT NULL DEFAULT 'CASH' CHECK (payment_method IN ('CASH', 'CREDIT_CARD', 'DEBIT_CARD', 'PIX')),
+    total_price NUMERIC(10, 2) NOT NULL
+);
+
+CREATE TABLE transaction_items(
+    id SERIAL PRIMARY KEY,
+    transaction_id INTEGER REFERENCES transactions(id),
     product_id INTEGER REFERENCES products(id),
     quantity INTEGER NOT NULL,
-    total_price NUMERIC(10, 2) NOT NULL
+    subtotal NUMERIC(10,2) NOT NULL
 );

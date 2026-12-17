@@ -1,4 +1,4 @@
-TRUNCATE TABLE transactions, products, sessions, users RESTART IDENTITY CASCADE;
+TRUNCATE TABLE transaction_item,transactions, products, sessions, users RESTART IDENTITY CASCADE;
 
 -- Market staff: one active administrator, one active cashier, and one former cashier.
 INSERT INTO users (name, username, password_hash, role, active) VALUES
@@ -24,22 +24,3 @@ INSERT INTO sessions (user_id, opened_at, closed_at, closing_balance, is_closed)
     (1, '2026-12-13 08:00:00', '2026-12-13 18:00:00', 106.66, TRUE),
     (2, '2026-12-14 08:00:00', NULL, NULL, FALSE);
 
--- Sales from the closed session; cash payments total the recorded closing balance.
-INSERT INTO transactions (session_id, payment_method, product_id, quantity, total_price) VALUES
-    (1, 'CASH', 3, 2, 10.98),
-    (1, 'CASH', 4, 1, 7.99),
-    (1, 'CASH', 1, 1, 27.90),
-    (1, 'CASH', 2, 2, 17.00),
-    (1, 'CASH', 6, 1, 18.90),
-    (1, 'CASH', 9, 1, 16.90),
-    (1, 'CASH', 10, 1, 6.99);
-
--- Sales from the open session using the available payment methods.
-INSERT INTO transactions (session_id, payment_method, product_id, quantity, total_price) VALUES
-    (2, 'PIX', 1, 1, 27.90),
-    (2, 'CREDIT_CARD', 5, 2, 13.58),
-    (2, 'DEBIT_CARD', 6, 1, 18.90),
-    (2, 'CASH', 7, 3, 14.97),
-    (2, 'PIX', 8, 2, 9.00),
-    (2, 'PIX', 9, 2, 33.80),
-    (2, 'CREDIT_CARD', 10, 3, 20.97);
