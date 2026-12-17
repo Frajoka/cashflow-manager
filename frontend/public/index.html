@@ -31,26 +31,50 @@
       </header>
       <hr>
       <section aria-labelledby="operations-heading">
-        <h2 id="operations-heading">Operations</h2>
-        <h3>Products &amp; Inventory</h3>
-        <button type="button">Find Product</button>
-        <button type="button">View Inventory</button>
-        <button type="button">Add Product</button>
-        <button type="button">Update Product</button>
-        <h3>Sales</h3>
-        <button type="button">Process Sale</button>
-        <button type="button">Sales History</button>
-      </section>
+        <h3>Operations</h3>
+        <details>
+          <!--TODO : Fetch products when open details-->
+          <!--TODO : make autocomplete system when start typing-->
+          <summary>Products & Sales</summary>
+          <label>Quantity</label>
+          <input type="number" id="product-quantity"/>
+          <label>Barcode</label>
+          <input type="number" id="product-barcode"/>
+          <label>Product Name</label>
+          <input type="text" id="product-name"/>
+          <label>Unit Price</label>
+          <input type="number" id="product-price"/>
+          <label>Stock Quantity</label>
+          <input type="number" id="product-stock"/>
+        
+          <!--TODO : Display Products on cart, waiting to Finish Sale-->
+
+          <h3>Manage Products</h3>
+          <button type="button">Add New Product</button><!--TODO: ADMIN only-->
+          <button type="button">Add Stock</button>
+          <button type="button">Edit Product</button><!--TODO: ADMIN only-->
+
+          <h3>Sales</h3>
+          <button type="button">Add to Sale</button>
+          <button type="button">Finish Sale</button><!--TODO: only if there is products in cart-->
+          <button type="button">Sales History</button>
+          </section>
+        </details>
       <!--Now on ADMIN ONLY-->
       <div class="admin-only-container">
         <h2>Administration</h2>
-        <button type="button">View Active Sessions</button>
-        <button type="button">Manage Staff</button>
-        <h3>Purchase Orders</h3>
-        <button type="button">Create Purchase Order</button>
-        <button type="button">Update Purchase Order</button>
-        <button type="button">Complete Purchase Order</button>
-      </div>
+        <!--TODO : Fetch staff when open details-->
+        <details>
+          <summary>Manage Staff</summary>
+          <label>id</label>
+          <input type="number" id="product-barcode"/>
+          <label>Name</label>
+          <input type="text" id="product-name"/>
+
+          <button type="button">Session History</button>
+          <button type="button">Set as <span>Active</span></button>
+        </details>
+        </div>
     </div>
     <script src="./app.js"></script>
   </body>
