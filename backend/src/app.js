@@ -38,8 +38,32 @@ app.get("/styles.css", (req, res) => {
 
     res.status(200).type("text/css").send(stylesheet);
 
-    console.log("SENT styles.css to CLIENT ---", req.socket.remoteAddress.replace('::ffff:', ''));
+//Send Products
+app.get("/products", async (req,res)=>{
+    var result=await pool.query("SELECT * FROM products");
+    
+    if(result.rows.length===0)
+        return res.status(401).json({error:"No Products Registered!"});
+
+
+    res.status(200).json(result.rows);
+
+    console.log('['+new Date().toISOString()+']',"SENT products to", req.socket.remoteAddress.replace('::ffff:', ''));
 });
+
+//Send Users
+app.get("/users", async (req,res)=>{
+    var result=await pool.query("SELECT id, name, role, active FROM users");
+    
+    if(result.rows.length===0)
+        return res.status(401).json({error:"No Users Registered!"});
+
+
+    res.status(200).json(result.rows);
+
+    console.log('['+new Date().toISOString()+']',"SENT users to", req.socket.remoteAddress.replace('::ffff:', ''));
+});
+
 
 //THE POSTS
 //LOGIN SYSTEM
