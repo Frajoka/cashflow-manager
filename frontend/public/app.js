@@ -4,6 +4,7 @@ var password_input=document.querySelector("input[name='password']");
 
 var user=null;
 var session=null;
+var products=null;
 
 var clockInterval = setInterval(()=>{document.querySelector("#time").textContent=new Date().toLocaleTimeString();},1000);
 
@@ -35,6 +36,45 @@ function showLogin(){
     document.querySelector(".login-container").style.display="inline-block";
 }
 
+//Get list of products
+async function getProducts(){
+    var headers = {
+        "accept": "application/json",
+    };
+    var response = await fetch("/products", {
+        "method": "GET",
+        headers:headers
+    });
+
+    var data = await response.json();
+
+    if(!response.ok){
+        alert(data.error);
+        return null;
+    }
+
+    return data;
+}
+
+//Get list of users
+async function getUsers(){
+    var headers = {
+        "accept": "application/json",
+    };
+    var response = await fetch("/users", {
+        "method": "GET",
+        headers:headers
+    });
+
+    var data = await response.json();
+
+    if(!response.ok){
+        alert(data.error);
+        return null;
+    }
+
+    return data;
+}
 
 //Checks if already logged in
 window.onload = () => {
