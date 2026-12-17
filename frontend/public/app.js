@@ -1,12 +1,13 @@
 //GLOBAL VARIABLES
-var username_input=document.querySelector("input[name='username']");
-var password_input=document.querySelector("input[name='password']");
+const username_input=document.querySelector("input[name='username']");
+const password_input=document.querySelector("input[name='password']");
 
 var user=null;
 var session=null;
 var products=null;
 
 var clockInterval = setInterval(()=>{document.querySelector("#time").textContent=new Date().toLocaleTimeString();},1000);
+
 
 //METHODS
 //Update session infos
@@ -19,10 +20,10 @@ function updateInfos(){
 
 //Sets dashboard visible and hides login
 function showDashboard(){
+    updateInfos();
+    
     document.querySelector(".dashboard-container").style.display="inline-block";
     document.querySelector(".login-container").style.display="none";
-
-    updateInfos();
 
     if(user.role == "ADMIN") 
         document.querySelector(".admin-only-container").style.display="inline-block";
@@ -80,6 +81,8 @@ async function getUsers(){
 window.onload = () => {
     user = JSON.parse(sessionStorage.getItem('user'));
     session = JSON.parse(sessionStorage.getItem('session'));
+    
+    //Check if there is already an open session
     if(user && session)
         showDashboard();
     else
