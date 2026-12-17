@@ -20,7 +20,7 @@ app.get("/", (req, res) => {
 
     res.status(200).type("text/html").send(index);
 
-    console.log("SENT index.html to CLIENT ---", req.socket.remoteAddress.replace('::ffff:', ''));
+    console.log('['+new Date().toISOString()+']',"SENT index.html to", req.socket.remoteAddress.replace('::ffff:', ''));
 });
 
 //app.js
@@ -29,7 +29,7 @@ app.get("/app.js", (req, res) => {
 
     res.status(200).type("application/javascript").send(javascript);
 
-    console.log("SENT app.js to CLIENT ---", req.socket.remoteAddress.replace('::ffff:', ''));
+    console.log('['+new Date().toISOString()+']',"SENT app.js to", req.socket.remoteAddress.replace('::ffff:', ''));
 });
 
 //styles.css
@@ -37,6 +37,9 @@ app.get("/styles.css", (req, res) => {
     var stylesheet = fs.readFileSync("../frontend/public/styles.css", "utf8");
 
     res.status(200).type("text/css").send(stylesheet);
+
+    console.log('['+new Date().toISOString()+']',"SENT styles.css to", req.socket.remoteAddress.replace('::ffff:', ''));
+});
 
 //Send Products
 app.get("/products", async (req,res)=>{
@@ -97,7 +100,7 @@ app.post("/login", async (req, res) => {
         }
     });
 
-    console.log("SENT user id:",user.id,"and opened session id:",session.id,"to CLIENT ---", req.socket.remoteAddress.replace('::ffff:', ''));
+    console.log('['+new Date().toISOString()+']',"OPENED session id:",session.id,"for", req.socket.remoteAddress.replace('::ffff:', ''));
 });
 
 //Close Session
@@ -111,8 +114,10 @@ app.post("/close", async (req,res)=>{
 
     res.status(200).json(session);
 
-    console.log("CLOSED session id:",session.id,"from CLIENT ---", req.socket.remoteAddress.replace('::ffff:', ''));
+    console.log('['+new Date().toISOString()+']',"CLOSED session id:",session.id,"for", req.socket.remoteAddress.replace('::ffff:', ''));
 });
+
+
 
 
 export default app;
