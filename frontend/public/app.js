@@ -1,6 +1,7 @@
 //GLOBAL VARIABLES
 const username_input=document.querySelector("input[name='username']");
 const password_input=document.querySelector("input[name='password']");
+const loading_div=document.querySelector("#loading-div");
 
 var user=null;
 var session=null;
@@ -44,20 +45,42 @@ function showLogin(){
     document.querySelector(".login-container").style.display="inline-block";
 }
 
-//Get list of products
-async function getProducts(){
-    var headers = {
-        "accept": "application/json",
-    };
-    var response = await fetch("/products", {
-        "method": "GET",
-        headers:headers
-    });
+//Default API request method
+async function apiRequest(url,method='GET',body={}){
+    
+    if(!url) return null;
+
+    loading_div.style.display="block";
+    
+    var options=null;
+    
+    if (method=="GET"){
+        options={
+            method:"GET",
+            headers:{
+                "accept":"application/json"
+            }
+        }
+    }
+    else{
+        options={
+            method:method,
+            headers:{
+                "accept":"application/json",
+                "content-type":"application/json"
+            },
+            body:JSON.stringify(body)
+        }
+    }
+
+    var response = await fetch(url, options);
 
     var data = await response.json();
 
+    loading_div.style.display="none";
+
     if(!response.ok){
-        alert(data.error);
+        alert("[ERROR] " + data.error);
         return null;
     }
 
