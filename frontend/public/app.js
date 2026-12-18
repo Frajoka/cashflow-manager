@@ -165,6 +165,17 @@ async function addStock(){
     getProducts();
 }
 
+//ADD product
+async function addProduct(){
+    await apiRequest("/addProduct","POST",{
+        name:name_input.value,
+        barcode:barcode_input.value,
+        price:price_input.value,
+        stock:stock_input.value
+    })
+    getProducts();
+}
+
 
 //Get list of users
 async function getUsers(e){

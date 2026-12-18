@@ -131,4 +131,24 @@ app.patch("/addStock", async (req,res)=>{
     console.log('['+new Date().toISOString()+']',"UPDATE STOCK product id:",product.id,"for", req.socket.remoteAddress.replace('::ffff:', ''));
 });
 
+//ADD New Product
+app.post("/addProduct", async (req,res)=>{
+    var result=await pool.query(
+        "INSERT INTO products (name,barcode,price,stock) VALUES ($1,$2,$3,$4) RETURNING *",[
+        req.body.name,
+        req.body.barcode,
+        req.body.price,
+        req.body.stock
+    ]);
+    
+    if(result.rows.length===0)
+        return res.status(401).json({error:"Failed to Add Product!"});
+
+    var product = result.rows[0];
+
+    res.status(201).json(product);
+
+    console.log('['+new Date().toISOString()+']',"ADD product id:",product.id,"for", req.socket.remoteAddress.replace('::ffff:', ''));
+});
+
 export default app;
