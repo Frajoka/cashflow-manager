@@ -26,7 +26,7 @@ CREATE TABLE products(
     stock INTEGER NOT NULL DEFAULT 0
 );
 
-CREATE TABLE transactions(
+CREATE TABLE sales(
     id SERIAL PRIMARY KEY,
     session_id INTEGER REFERENCES sessions(id),
     timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -34,9 +34,9 @@ CREATE TABLE transactions(
     total_price NUMERIC(10, 2) NOT NULL
 );
 
-CREATE TABLE transaction_items(
+CREATE TABLE sale_items(
     id SERIAL PRIMARY KEY,
-    transaction_id INTEGER REFERENCES transactions(id),
+    transaction_id INTEGER REFERENCES sales(id),
     product_id INTEGER REFERENCES products(id),
     quantity INTEGER NOT NULL,
     subtotal NUMERIC(10,2) NOT NULL
