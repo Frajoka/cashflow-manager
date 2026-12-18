@@ -151,4 +151,23 @@ app.post("/addProduct", async (req,res)=>{
     console.log('['+new Date().toISOString()+']',"ADD product id:",product.id,"for", req.socket.remoteAddress.replace('::ffff:', ''));
 });
 
+//UPDATE Product
+app.put("/updateProduct", async (req,res)=>{ 
+    var result=await pool.query(
+        "UPDATE products SET name=$2,barcode=$3,price=$4 WHERE id=$1 RETURNING *",[
+        req.body.id,
+        req.body.name,
+        req.body.barcode,
+        req.body.price
+    ]);
+    
+    if(result.rows.length===0)
+        return res.status(401).json({error:"Product doesn't exist!"});
+
+    var product = result.rows[0];
+
+    res.status(200).json(product);
+
+    console.log('['+new Date().toISOString()+']',"UPDATE product id:",product.id,"for", req.socket.remoteAddress.replace('::ffff:', ''));
+});
 export default app;

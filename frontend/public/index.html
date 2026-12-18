@@ -65,21 +65,19 @@
             Manage Products
             <button type="button" onclick="addStock()">Add Stock</button>
             <button type="button" onclick="addProduct()" class="admin-only-button">Add New Product</button>
+            <button type="button" onclick="updateProduct()" class="admin-only-button">Edit Product</button>
           </h3>
-        
+          <h3>
+            Sales
+            <button type="button">Sales History</button>
+            <button type="button">Add to Sale</button>
+            <button type="button" disabled>Finish Sale</button><!--TODO: only if there is products in cart-->
+          </h3>
+          
+          
           <!--TODO : Display Products on cart, waiting to Finish Sale-->
-
-          <h3>Manage Products</h3>
-          <button type="button">Add New Product</button><!--TODO: ADMIN only-->
-          <button type="button">Add Stock</button>
-          <button type="button">Edit Product</button><!--TODO: ADMIN only-->
-
-          <h3>Sales</h3>
-          <button type="button">Add to Sale</button>
-          <button type="button">Finish Sale</button><!--TODO: only if there is products in cart-->
-          <button type="button">Sales History</button>
-          </section>
-        </details>
+          </details>
+        </section> 
       <!--Now on ADMIN ONLY-->
       <div class="admin-only-container">
         <h2>Administration</h2>
@@ -101,7 +99,7 @@
           <datalist id="staff-list"></datalist>
 
           <button type="button">Session History</button>
-          <button type="button">Set as <span>Active</span></button>
+          <button type="button">Set as <span id="active-or-inactive-span">Active</span></button>
         </details>
         </div>
     </div>

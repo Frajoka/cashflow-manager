@@ -176,6 +176,16 @@ async function addProduct(){
     getProducts();
 }
 
+//UPDATE product
+async function updateProduct(){
+    await apiRequest("/updateProduct","PUT",{
+        id:selected_product.id,
+        name:name_input.value,
+        barcode:barcode_input.value,
+        price:price_input.value
+    })
+    getProducts();
+}
 
 //Get list of users
 async function getUsers(e){
