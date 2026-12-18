@@ -156,6 +156,15 @@ function searchProduct(){
     }
 }
 
+//ADD stock
+async function addStock(){
+    await apiRequest("/addStock","PATCH",{
+        id:selected_product.id,
+        quantity:quantity_input.value
+    })
+    getProducts();
+}
+
 
 //Get list of users
 async function getUsers(e){

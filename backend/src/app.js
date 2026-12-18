@@ -117,7 +117,18 @@ app.post("/close", async (req,res)=>{
     console.log('['+new Date().toISOString()+']',"CLOSED session id:",session.id,"for", req.socket.remoteAddress.replace('::ffff:', ''));
 });
 
+//ADD stock
+app.patch("/addStock", async (req,res)=>{
+    var result=await pool.query("UPDATE products SET stock = stock + $2 WHERE id=$1 RETURNING *",[req.body.id,req.body.quantity]);
 
+    if(result.rows.length===0)
+        return res.status(401).json({error:"Product doesn't exist!"});
 
+    var product = result.rows[0];
+
+    res.status(200).json(product);
+
+    console.log('['+new Date().toISOString()+']',"UPDATE STOCK product id:",product.id,"for", req.socket.remoteAddress.replace('::ffff:', ''));
+});
 
 export default app;
