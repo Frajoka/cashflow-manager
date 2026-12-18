@@ -238,26 +238,12 @@ window.onload = () => {
 
 //Login function
 async function login() {
-    var headers = {
-        "accept": "application/json",
-        "content-type": "application/json"
-    };
-    var body = {
+    var data = await apiRequest("/login","POST",{
         username: username_input.value,
         password: password_input.value
-    };
-    var response = await fetch("/login", {
-        "method": "POST",
-        headers:headers,
-        body:JSON.stringify(body)
-    });
+    })
 
-    var data = await response.json();
-
-    if(!response.ok){
-        alert(data.error);
-        return;
-    }
+    if(!data) return;
 
     user=data.user;
     session=data.session;
@@ -270,26 +256,12 @@ async function login() {
 }
 
 async function closeRegister(){
-    var headers = {
-        "accept": "application/json",
-        "content-type": "application/json"
-    };
-    var body = {
+    var data = await apiRequest("/close","POST",{
         session_id:session.id,
         balance: session.closing_balance
-    };
-    var response = await fetch("/close", {
-        "method": "POST",
-        headers:headers,
-        body:JSON.stringify(body)
-    });
+    })
 
-    var data = await response.json();
-
-    if(!response.ok){
-        alert(data.error);
-        return;
-    }
+    if(!data) return;
 
     sessionStorage.clear();
     user=session=null;
