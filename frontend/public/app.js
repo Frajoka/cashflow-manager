@@ -25,10 +25,17 @@ function showDashboard(){
     document.querySelector(".dashboard-container").style.display="inline-block";
     document.querySelector(".login-container").style.display="none";
 
-    if(user.role == "ADMIN") 
+    if(user.role == "ADMIN"){
         document.querySelector(".admin-only-container").style.display="inline-block";
-    else
+        document.querySelectorAll(".admin-only-inputs").forEach(i=>{i.disabled=false;});
+        document.querySelectorAll(".admin-only-button").forEach(i=>{i.style.display="inline-block";});
+        
+    }
+    else{
         document.querySelector(".admin-only-container").style.display="none";
+        document.querySelectorAll(".admin-only-inputs").forEach(i=>{i.disabled=true;});
+        document.querySelectorAll(".admin-only-button").forEach(i=>{i.style.display="none";});
+    }
 }
 
 //Sets dashboard hidden and shows login
