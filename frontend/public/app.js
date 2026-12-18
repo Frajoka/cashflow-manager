@@ -9,7 +9,13 @@ const name_input=document.querySelector("#product-name");
 const price_input=document.querySelector("#product-price");
 const stock_input=document.querySelector("#product-stock");
 
+const staff_name_input=document.querySelector("#staff-name");
+const staff_role_input=document.querySelector("#staff-role");
+const staff_active_input=document.querySelector("#staff-active");
+const active_span=document.querySelector("#active-or-inactive-span");
+
 const barcode_list=document.querySelector("#barcode-list");
+const staff_list=document.querySelector("#staff-list");
 
 
 var user=null;
@@ -152,23 +158,40 @@ function searchProduct(){
 
 
 //Get list of users
-async function getUsers(){
-    var headers = {
-        "accept": "application/json",
-    };
-    var response = await fetch("/users", {
-        "method": "GET",
-        headers:headers
-    });
+async function getUsers(e){
+    if(e.target.open){
+        var data=await apiRequest("/users","GET");
+        
+        if(!data) return;
+        
+        users=data;
 
-    var data = await response.json();
+        staff_list.innerHTML='';
 
-    if(!response.ok){
-        alert(data.error);
-        return null;
+        users.forEach(user=>{
+            var option=document.createElement("OPTION");
+            option.value=user.name;
+            staff_list.appendChild(option);
+        })
+
     }
 
-    return data;
+}
+//Search user based on name
+function searchUser(){
+    var user=users.find(u=>u.name===staff_name_input.value);
+
+    if(user){
+        selected_user=user;
+        staff_role_input.value=user.role;
+        staff_active_input.value=user.active;
+        active_span.textContent=user.active? "Inactive" : "Active";
+    }
+    else{
+        selected_user=null;
+        staff_role_input.value='';
+        staff_active_input.value='';
+    }
 }
 
 //Checks if already logged in

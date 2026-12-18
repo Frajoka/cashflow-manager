@@ -78,13 +78,22 @@
       <!--Now on ADMIN ONLY-->
       <div class="admin-only-container">
         <h2>Administration</h2>
-        <!--TODO : Fetch staff when open details-->
-        <details>
+        <details ontoggle="getUsers(event)">
           <summary>Manage Staff</summary>
-          <label>id</label>
-          <input type="number" id="product-barcode"/>
-          <label>Name</label>
-          <input type="text" id="product-name"/>
+          <label>
+            Name
+            <input type="text" list="staff-list" id="staff-name" oninput="searchUser()"/>
+          </label>
+          <label>
+            Role
+            <input type="text" id="staff-role" disabled/>
+          </label>
+          <label>
+            Active
+            <input type="text" id="staff-active" disabled/>
+          </label>
+
+          <datalist id="staff-list"></datalist>
 
           <button type="button">Session History</button>
           <button type="button">Set as <span>Active</span></button>
