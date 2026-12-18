@@ -3,12 +3,24 @@ const username_input=document.querySelector("input[name='username']");
 const password_input=document.querySelector("input[name='password']");
 const loading_div=document.querySelector("#loading-div");
 
+const quantity_input=document.querySelector("#product-quantity");
+const barcode_input=document.querySelector("#product-barcode");
+const name_input=document.querySelector("#product-name");
+const price_input=document.querySelector("#product-price");
+const stock_input=document.querySelector("#product-stock");
+
+const barcode_list=document.querySelector("#barcode-list");
+
+
 var user=null;
 var session=null;
 var products=null;
+var users = null;
+
+var selected_product=null;
+var selected_user=null;
 
 var clockInterval = setInterval(()=>{document.querySelector("#time").textContent=new Date().toLocaleTimeString();},1000);
-
 
 //METHODS
 //Update session infos
@@ -86,6 +98,58 @@ async function apiRequest(url,method='GET',body={}){
 
     return data;
 }
+
+//Fill Products & Sales div
+async function fillProducts(e){
+    if(e.target.open){
+        getProducts();
+        selected_product=null;
+        quantity_input.value='1';
+        barcode_input.value='';
+        name_input.value='';
+        price_input.value='';
+        stock_input.value='';
+        barcode_input.focus();
+    }
+}
+
+//Get list of products
+async function getProducts(){
+    var data=await apiRequest("/products","GET");
+
+    if (!data) return;
+
+    products=data;
+
+    barcode_list.innerHTML='';
+
+    products.forEach(product => {
+        var option=document.createElement("OPTION");
+        option.value=product.barcode;
+        barcode_list.appendChild(option);
+    });
+    searchProduct();
+}
+
+//Search product based on barcode
+function searchProduct(){
+
+    var product=products.find(p=>p.barcode === barcode_input.value);
+
+    if(product){
+        selected_product=product;
+        name_input.value=product.name;
+        price_input.value=product.price;
+        stock_input.value=product.stock;
+    }
+    else{
+        selected_product=null;
+        name_input.value='';
+        price_input.value='';
+        stock_input.value='';
+    }
+}
+
 
 //Get list of users
 async function getUsers(){

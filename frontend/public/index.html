@@ -22,33 +22,45 @@
     </div>
     <div class="dashboard-container">
       <header>
-        <h1>Dashboard</h1>
+        <h1>DASHBOARD</h1>
         <div class="session_info">
           <p>Operator:        <span id="user-name"></span></p>
           <p>Session:         <span id="session-id"></span></p>
           <p>Opened at:       <span id="opened-at"></span></p>
-          <p>Current Balance: <span id="balance"></span></p>
           <p>Current Time:    <span id="time"></span></p>
+          <p>Current Balance: <span id="balance"></span></p>
         </div>
         <button id="closeButton" onclick="closeRegister()">Close Register</button>
       </header>
       <hr>
       <section aria-labelledby="operations-heading">
         <h3>Operations</h3>
-        <details>
-          <!--TODO : Fetch products when open details-->
-          <!--TODO : make autocomplete system when start typing-->
+        <details ontoggle="fillProducts(event)">
           <summary>Products & Sales</summary>
-          <label>Quantity</label>
-          <input type="number" id="product-quantity"/>
-          <label>Barcode</label>
-          <input type="number" id="product-barcode"/>
-          <label>Product Name</label>
-          <input type="text" id="product-name"/>
-          <label>Unit Price</label>
-          <input type="number" id="product-price"/>
-          <label>Stock Quantity</label>
-          <input type="number" id="product-stock"/>
+          <label>
+            Quantity
+            <input type="number" id="product-quantity" min="1" value="1"/>
+          </label>
+          <label>
+            Barcode
+            <input type="number" list="barcode-list" id="product-barcode" oninput="searchProduct()"/>
+          </label>
+
+          <datalist id="barcode-list"></datalist>
+
+          <label>
+            Product Name
+            <input type="text" class="admin-only-inputs" id="product-name"/>
+          </label>
+          <label>
+            Unit Price
+            <input type="number" class="admin-only-inputs" id="product-price"/>
+          </label>
+          <label>
+            Stock Quantity
+            <input type="number" class="admin-only-inputs" id="product-stock"/>
+          </label>
+
         
           <!--TODO : Display Products on cart, waiting to Finish Sale-->
 
