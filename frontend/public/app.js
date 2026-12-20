@@ -33,6 +33,12 @@ var users = null;
 var selected_product=null;
 var selected_user=null;
 
+var cart={
+    quantity:0,
+    total:0,
+    products:[]
+};
+
 var clockInterval = setInterval(()=>{document.querySelector("#time").textContent=new Date().toLocaleTimeString();},1000);
 
 //METHODS
@@ -196,6 +202,82 @@ async function updateProduct(){
     })
     getProducts();
 }
+
+//Remove product from cart
+function removeFromCart(e){
+    var index=e.target.dataset.index;
+
+    cart.products.splice(index,1);
+    
+    fillCart();
+}
+
+//Fill cart <ul> 
+function fillCart(){
+    evaluateCart();
+
+    finish_sale_fs.disabled=(cart.quantity<=0);
+
+    cart_ul.innerHTML='';
+
+    cart_quantity_span.textContent=cart.quantity;
+    cart_total_span.textContent=cart.total.toFixed(2);
+
+    for(var i=0;i<cart.products.length;i++){
+        var product=products.find(p=>p.id==cart.products[i].id);
+
+        var list_item=document.createElement("LI");
+        list_item.textContent=`${cart.products[i].quantity}\t${product.name}\t$${(product.price*cart.products[i].quantity).toFixed(2)}`;
+        cart_ul.appendChild(list_item); 
+        
+        var button=document.createElement("BUTTON");
+        button.setAttribute("data-index", i);
+        button.textContent="X";
+        button.onclick=removeFromCart;
+        cart_ul.appendChild(button);
+    }
+};
+
+//Clear all in cart
+function clearCart(){
+    cart.products=[];
+    fillCart();
+}
+
+//Fill quantity and total in cart
+function evaluateCart(){
+    cart.quantity=0;
+    cart.total=0;
+
+    for(var i=0;i<cart.products.length;i++){
+        cart.quantity+=cart.products[i].quantity;
+        cart.total+=cart.products[i].quantity*cart.products[i].price;
+    }
+}
+
+//ADD product to cart
+function addToCart(){
+    if(!selected_product) return
+    var product = cart.products.find(p=>p.id==selected_product.id);
+
+    if(product){
+        var index=cart.products.indexOf(product);
+        cart.products[index].quantity+=Number(quantity_input.value)
+    }
+    else{
+        cart.products.push({
+            id:selected_product.id,
+            price:selected_product.price,
+            quantity:Number(quantity_input.value)
+        });
+    }
+
+
+
+    fillCart();
+
+}
+
 
 //Get list of users
 async function getUsers(e){
