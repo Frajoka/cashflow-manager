@@ -165,6 +165,7 @@ function searchProduct(){
 
 //ADD stock
 async function addStock(){
+    if(!selected_product) return
     await apiRequest("/addStock","PATCH",{
         id:selected_product.id,
         quantity:quantity_input.value
@@ -174,6 +175,7 @@ async function addStock(){
 
 //ADD product
 async function addProduct(){
+    if(!selected_product) return
     await apiRequest("/addProduct","POST",{
         name:name_input.value,
         barcode:barcode_input.value,
@@ -185,6 +187,7 @@ async function addProduct(){
 
 //UPDATE product
 async function updateProduct(){
+    if(!selected_product) return
     await apiRequest("/updateProduct","PUT",{
         id:selected_product.id,
         name:name_input.value,
@@ -267,8 +270,6 @@ async function closeRegister(){
         session_id:session.id,
         balance: session.closing_balance
     })
-
-    if(!data) return;
 
     sessionStorage.clear();
     user=session=null;
