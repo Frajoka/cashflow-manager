@@ -170,4 +170,81 @@ app.put("/updateProduct", async (req,res)=>{
 
     console.log('['+new Date().toISOString()+']',"UPDATE product id:",product.id,"for", req.socket.remoteAddress.replace('::ffff:', ''));
 });
+
+//ADD Sale
+app.post("/addSale", async (req,res)=>{
+    var client = await pool.connect();
+
+    var total=0;
+
+    try{
+        await client.query("BEGIN");
+
+        //ADD sale placeholder
+        var result = await pool.query(
+            "INSERT INTO sales (session_id,payment_method,total_price) VALUES ($1,$2,$3) RETURNING *",[
+            req.body.session_id,
+            req.body.payment_method,
+            0
+        ]);
+
+        if(result.rows.length===0)
+            return res.status(401).json({error:"Failed to Add sale!"});
+
+        //Update Products stocks
+        for(var i=0;i<req.body.products.length;i++){
+            var result_products=await client.query(
+                "UPDATE products SET stock=stock-$1 WHERE id=$2 AND stock>=$1 RETURNING *",[
+                    req.body.products[i].quantity,
+                    req.body.products[i].id
+                ]
+            );
+            
+            if(result_products.rows.length===0){
+                throw new Error("Not Enough Stock!");
+            }
+
+            var product=result_products.rows[0];
+
+            var subtotal=Number(product.price)*req.body.products[i].quantity;
+            total+=subtotal;
+
+            var result_sales=await client.query(
+                "INSERT INTO sale_items (sale_id, product_id, quantity, subtotal) VALUES ($1,$2,$3,$4) RETURNING *",[
+                sale.id,
+                req.body.products[i].id,
+                req.body.products[i].quantity,
+                subtotal
+            ]);
+
+            if(result_sales.rows.length===0){
+                throw new Error("Failed to add Sale!");
+            }
+        }
+        var result_sale=await client.query(
+            "UPDATE sales SET total_price=$1 WHERE id=$2 RETURNING *",[
+            total,
+            sale.id
+        ]);
+
+        if(result_sale.rows.length===0){
+            throw new Error("Failed to set Total!");
+        }
+        await client.query("COMMIT");
+
+        var sale = result_sale.rows[0];
+
+        res.status(201).json(sale);
+
+        console.log('['+new Date().toISOString()+']',"ADD sale id:",sale.id,"for", req.socket.remoteAddress.replace('::ffff:', ''));
+    }
+    catch (err){
+        await client.query("ROLLBACK");
+        return res.status(401).json({error:err.message});
+    }
+    finally{
+        client.release();
+    }
+});
+
 export default app;

@@ -278,6 +278,20 @@ function addToCart(){
 
 }
 
+//Finish sale
+async function finishSale(){
+    if (cart.quantity<=0) return;
+
+    await apiRequest("/addSale","POST",{
+        session_id:session.id,
+        payment_method:payment_method_select.value,
+        total_price:cart.total,
+        products:cart.products,
+    });
+
+    clearCart();
+    getProducts();
+}
 
 //Get list of users
 async function getUsers(e){
