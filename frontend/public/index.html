@@ -69,13 +69,29 @@
           </h3>
           <h3>
             Sales
-            <button type="button">Sales History</button>
-            <button type="button">Add to Sale</button>
-            <button type="button" disabled>Finish Sale</button><!--TODO: only if there is products in cart-->
+            <button type="button">Sales History</button> 
+            <button type="button" onclick="addToCart()">Add to Sale</button>
+            <fieldset id="finish-sale-fs" disabled>
+              <button type="button" onclick="finishSale()">Finish Sale</button>
+              <select id="payment-method">
+                <option value="CASH">Cash</option>
+                <option value="CREDIT_CARD">Credit Card</option>
+                <option value="DEBIT_CARD">Debit Card</option>
+                <option value="PIX">Pix</option>
+              </select>
+            </fieldset>
           </h3>
-          
-          
-          <!--TODO : Display Products on cart, waiting to Finish Sale-->
+          <div>
+            <header id="cart-header">
+              <h3>CART</h3>
+              <button id="clear-cart-btn" onclick="clearCart()">Clear Cart</button>
+            </header>
+            <ul id="cart-ul"></ul>
+            <footer id="cart-footer">
+              <p><span id="cart-quantity-span">0</span> Products</p>
+              <p>Total: $<span id="cart-total-span">0.00</span></p>
+            </footer>
+          </div>
           </details>
         </section> 
       <!--Now on ADMIN ONLY-->

@@ -8,6 +8,13 @@ const barcode_input=document.querySelector("#product-barcode");
 const name_input=document.querySelector("#product-name");
 const price_input=document.querySelector("#product-price");
 const stock_input=document.querySelector("#product-stock");
+const finish_sale_fs = document.querySelector("#finish-sale-fs");
+const payment_method_select = document.querySelector("#payment-method");
+
+
+const cart_ul=document.querySelector("#cart-ul");
+const cart_quantity_span=document.querySelector("#cart-quantity-span");
+const cart_total_span=document.querySelector("#cart-total-span");
 
 const staff_name_input=document.querySelector("#staff-name");
 const staff_role_input=document.querySelector("#staff-role");
