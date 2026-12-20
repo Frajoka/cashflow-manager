@@ -1,4 +1,4 @@
-TRUNCATE TABLE transaction_item,transactions, products, sessions, users RESTART IDENTITY CASCADE;
+TRUNCATE TABLE sale_items,sales, products, sessions, users RESTART IDENTITY CASCADE;
 
 -- Market staff: one active administrator, one active cashier, and one former cashier.
 INSERT INTO users (name, username, password_hash, role, active) VALUES

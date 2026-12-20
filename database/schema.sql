@@ -1,4 +1,4 @@
-DROP TABLE IF EXISTS users, sessions, products, transaction_item,transactions CASCADE;
+DROP TABLE IF EXISTS users, sessions, products, sale_items,sales CASCADE;
 
 CREATE TABLE users(
     id SERIAL PRIMARY KEY,
@@ -36,7 +36,7 @@ CREATE TABLE sales(
 
 CREATE TABLE sale_items(
     id SERIAL PRIMARY KEY,
-    transaction_id INTEGER REFERENCES sales(id),
+    sale_id INTEGER REFERENCES sales(id),
     product_id INTEGER REFERENCES products(id),
     quantity INTEGER NOT NULL,
     subtotal NUMERIC(10,2) NOT NULL
