@@ -1,8 +1,10 @@
-//GLOBAL VARIABLES
+//DOM Objects
+//Login
 const username_input=document.querySelector("input[name='username']");
 const password_input=document.querySelector("input[name='password']");
 const loading_div=document.querySelector("#loading-div");
 
+//Sales & Products
 const quantity_input=document.querySelector("#product-quantity");
 const barcode_input=document.querySelector("#product-barcode");
 const name_input=document.querySelector("#product-name");
@@ -11,20 +13,22 @@ const stock_input=document.querySelector("#product-stock");
 const finish_sale_fs = document.querySelector("#finish-sale-fs");
 const payment_method_select = document.querySelector("#payment-method");
 
-
+//Cart
 const cart_ul=document.querySelector("#cart-ul");
 const cart_quantity_span=document.querySelector("#cart-quantity-span");
 const cart_total_span=document.querySelector("#cart-total-span");
 
+//Staff Manager
 const staff_name_input=document.querySelector("#staff-name");
 const staff_role_input=document.querySelector("#staff-role");
 const staff_active_input=document.querySelector("#staff-active");
 const active_span=document.querySelector("#active-or-inactive-span");
 
+//Lists
 const barcode_list=document.querySelector("#barcode-list");
 const staff_list=document.querySelector("#staff-list");
 
-
+//Global Variables
 var user=null;
 var session=null;
 var products=null;
@@ -39,42 +43,23 @@ var cart={
     products:[]
 };
 
+//Show Current Time
 var clockInterval = setInterval(()=>{document.querySelector("#time").textContent=new Date().toLocaleTimeString();},1000);
 
-//METHODS
-//Update session infos
-function updateInfos(){
-    document.querySelector("#user-name").textContent=user.name;
-    document.querySelector("#session-id").textContent=session.id;
-    document.querySelector("#opened-at").textContent=new Date(session.opened_at).toLocaleTimeString();
-    document.querySelector("#balance").textContent=session.closing_balance.toFixed(2);
-}
+//======= THE METHODS =======
 
-//Sets dashboard visible and hides login
-function showDashboard(){
-    updateInfos();
+//Checks if already logged in
+window.onload = () => {
+    user = JSON.parse(sessionStorage.getItem('user'));
+    session = JSON.parse(sessionStorage.getItem('session'));
     
-    document.querySelector(".dashboard-container").style.display="inline-block";
-    document.querySelector(".login-container").style.display="none";
-
-    if(user.role == "ADMIN"){
-        document.querySelector(".admin-only-container").style.display="inline-block";
-        document.querySelectorAll(".admin-only-inputs").forEach(i=>{i.disabled=false;});
-        document.querySelectorAll(".admin-only-button").forEach(i=>{i.style.display="inline-block";});
-        
-    }
-    else{
-        document.querySelector(".admin-only-container").style.display="none";
-        document.querySelectorAll(".admin-only-inputs").forEach(i=>{i.disabled=true;});
-        document.querySelectorAll(".admin-only-button").forEach(i=>{i.style.display="none";});
-    }
+    //Check if there is already an open session
+    if(user && session)
+        showDashboard();
+    else
+        showLogin();
 }
 
-//Sets dashboard hidden and shows login
-function showLogin(){
-    document.querySelector(".dashboard-container").style.display="none";
-    document.querySelector(".login-container").style.display="inline-block";
-}
 
 //Default API request method
 async function apiRequest(url,method='GET',body={}){
@@ -118,20 +103,75 @@ async function apiRequest(url,method='GET',body={}){
     return data;
 }
 
-//Fill Products & Sales div
-async function fillProducts(e){
-    if(e.target.open){
-        getProducts();
-        selected_product=null;
-        quantity_input.value='1';
-        barcode_input.value='';
-        name_input.value='';
-        price_input.value='';
-        stock_input.value='';
-        barcode_input.focus();
+//LOGIN/CLOSE METHODS
+
+//Login function
+async function login() {
+    var data = await apiRequest("/login","POST",{
+        username: username_input.value,
+        password: password_input.value
+    })
+
+    if(!data) return;
+
+    user=data.user;
+    session=data.session;
+
+    //Save user and session information
+    sessionStorage.setItem('user', JSON.stringify(user));
+    sessionStorage.setItem('session', JSON.stringify(session));
+
+    showDashboard();
+}
+
+//Close Register Session
+async function closeRegister(){
+    var data = await apiRequest("/close","POST",{
+        session_id:session.id,
+        balance: session.closing_balance
+    })
+
+    sessionStorage.clear();
+    user=session=null;
+
+    showLogin();
+}
+
+//Update session infos
+function updateInfos(){
+    document.querySelector("#user-name").textContent=user.name;
+    document.querySelector("#session-id").textContent=session.id;
+    document.querySelector("#opened-at").textContent=new Date(session.opened_at).toLocaleTimeString();
+    document.querySelector("#balance").textContent=session.closing_balance.toFixed(2);
+}
+
+//Sets dashboard visible and hides login
+function showDashboard(){
+    updateInfos();
+    
+    document.querySelector(".dashboard-container").style.display="inline-block";
+    document.querySelector(".login-container").style.display="none";
+
+    if(user.role == "ADMIN"){
+        document.querySelector(".admin-only-container").style.display="inline-block";
+        document.querySelectorAll(".admin-only-inputs").forEach(i=>{i.disabled=false;});
+        document.querySelectorAll(".admin-only-button").forEach(i=>{i.style.display="inline-block";});
+        
+    }
+    else{
+        document.querySelector(".admin-only-container").style.display="none";
+        document.querySelectorAll(".admin-only-inputs").forEach(i=>{i.disabled=true;});
+        document.querySelectorAll(".admin-only-button").forEach(i=>{i.style.display="none";});
     }
 }
 
+//Sets dashboard hidden and shows login
+function showLogin(){
+    document.querySelector(".dashboard-container").style.display="none";
+    document.querySelector(".login-container").style.display="inline-block";
+}
+
+//PRODUCT METHODS
 //Get list of products
 async function getProducts(){
     var data=await apiRequest("/products","GET");
@@ -169,6 +209,20 @@ function searchProduct(){
     }
 }
 
+//Fill Products & Sales div
+async function fillProducts(e){
+    if(e.target.open){
+        getProducts();
+        selected_product=null;
+        quantity_input.value='1';
+        barcode_input.value='';
+        name_input.value='';
+        price_input.value='';
+        stock_input.value='';
+        barcode_input.focus();
+    }
+}
+
 //ADD stock
 async function addStock(){
     if(!selected_product) return
@@ -203,6 +257,31 @@ async function updateProduct(){
     getProducts();
 }
 
+//CART METHODS
+
+//ADD product to cart
+function addToCart(){
+    if(!selected_product) return
+    var product = cart.products.find(p=>p.id==selected_product.id);
+
+    if(product){
+        var index=cart.products.indexOf(product);
+        cart.products[index].quantity+=Number(quantity_input.value)
+    }
+    else{
+        cart.products.push({
+            id:selected_product.id,
+            price:selected_product.price,
+            quantity:Number(quantity_input.value)
+        });
+    }
+
+
+
+    fillCart();
+
+}
+
 //Remove product from cart
 function removeFromCart(e){
     var index=e.target.dataset.index;
@@ -210,6 +289,17 @@ function removeFromCart(e){
     cart.products.splice(index,1);
     
     fillCart();
+}
+
+//Fill quantity and total in cart
+function evaluateCart(){
+    cart.quantity=0;
+    cart.total=0;
+
+    for(var i=0;i<cart.products.length;i++){
+        cart.quantity+=cart.products[i].quantity;
+        cart.total+=cart.products[i].quantity*cart.products[i].price;
+    }
 }
 
 //Fill cart <ul> 
@@ -244,40 +334,6 @@ function clearCart(){
     fillCart();
 }
 
-//Fill quantity and total in cart
-function evaluateCart(){
-    cart.quantity=0;
-    cart.total=0;
-
-    for(var i=0;i<cart.products.length;i++){
-        cart.quantity+=cart.products[i].quantity;
-        cart.total+=cart.products[i].quantity*cart.products[i].price;
-    }
-}
-
-//ADD product to cart
-function addToCart(){
-    if(!selected_product) return
-    var product = cart.products.find(p=>p.id==selected_product.id);
-
-    if(product){
-        var index=cart.products.indexOf(product);
-        cart.products[index].quantity+=Number(quantity_input.value)
-    }
-    else{
-        cart.products.push({
-            id:selected_product.id,
-            price:selected_product.price,
-            quantity:Number(quantity_input.value)
-        });
-    }
-
-
-
-    fillCart();
-
-}
-
 //Finish sale
 async function finishSale(){
     if (cart.quantity<=0) return;
@@ -292,6 +348,8 @@ async function finishSale(){
     clearCart();
     getProducts();
 }
+
+//USER METHODS
 
 //Get list of users
 async function getUsers(e){
@@ -313,6 +371,7 @@ async function getUsers(e){
     }
 
 }
+
 //Search user based on name
 function searchUser(){
     var user=users.find(u=>u.name===staff_name_input.value);
@@ -328,47 +387,4 @@ function searchUser(){
         staff_role_input.value='';
         staff_active_input.value='';
     }
-}
-
-//Checks if already logged in
-window.onload = () => {
-    user = JSON.parse(sessionStorage.getItem('user'));
-    session = JSON.parse(sessionStorage.getItem('session'));
-    
-    //Check if there is already an open session
-    if(user && session)
-        showDashboard();
-    else
-        showLogin();
-}
-
-//Login function
-async function login() {
-    var data = await apiRequest("/login","POST",{
-        username: username_input.value,
-        password: password_input.value
-    })
-
-    if(!data) return;
-
-    user=data.user;
-    session=data.session;
-
-    //Save user and session information
-    sessionStorage.setItem('user', JSON.stringify(user));
-    sessionStorage.setItem('session', JSON.stringify(session));
-
-    showDashboard();
-}
-
-async function closeRegister(){
-    var data = await apiRequest("/close","POST",{
-        session_id:session.id,
-        balance: session.closing_balance
-    })
-
-    sessionStorage.clear();
-    user=session=null;
-
-    showLogin();
 }
