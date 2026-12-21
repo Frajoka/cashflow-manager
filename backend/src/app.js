@@ -73,7 +73,10 @@ app.get("/users", async (req,res)=>{
 app.post("/login", async (req, res) => {
 
     //TODO: implement hash in password for information security
-    var result = await pool.query("SELECT * FROM users WHERE username=$1 AND password_hash=$2", [req.body.username, req.body.password]);
+    var result = await pool.query("SELECT * FROM users WHERE username=$1 AND password_hash=$2", [
+        req.body.username,
+        req.body.password
+    ]);
 
     if (result.rows.length === 0)
         return res.status(401).json({error:"Invalid username or password!"});
@@ -83,9 +86,25 @@ app.post("/login", async (req, res) => {
     
     var user = result.rows[0];
 
-    result = await pool.query("INSERT INTO sessions (user_id) VALUES ($1) RETURNING *",[user.id])
+    result = await pool.query("SELECT * FROM sessions WHERE user_id=$1 AND is_closed=FALSE",[
+        user.id
+    ]);
 
-    var session = result.rows[0];
+    var balance=0;
+
+    //Send if last session is not closed yet
+    if(result.rows.length > 0){
+        var last_index=result.rows.length-1;
+
+         var session = result.rows[last_index];
+
+        balance=session.closing_balance;
+    }
+    else{
+        result = await pool.query("INSERT INTO sessions (user_id) VALUES ($1) RETURNING *",[user.id])
+
+        var session = result.rows[0];
+    }
 
     res.status(200).json({
         user: {
@@ -96,7 +115,7 @@ app.post("/login", async (req, res) => {
         session: {
             id:session.id,
             opened_at:session.opened_at,
-            closing_balance:0
+            closing_balance:balance
         }
     });
 
