@@ -142,7 +142,7 @@ function updateInfos(){
     document.querySelector("#user-name").textContent=user.name;
     document.querySelector("#session-id").textContent=session.id;
     document.querySelector("#opened-at").textContent=new Date(session.opened_at).toLocaleTimeString();
-    document.querySelector("#balance").textContent=session.closing_balance.toFixed(2);
+    document.querySelector("#balance").textContent=Number(session.closing_balance).toFixed(2);
 }
 
 //Sets dashboard visible and hides login
@@ -338,15 +338,21 @@ function clearCart(){
 async function finishSale(){
     if (cart.quantity<=0) return;
 
-    await apiRequest("/addSale","POST",{
+    var data=await apiRequest("/addSale","POST",{
         session_id:session.id,
         payment_method:payment_method_select.value,
-        total_price:cart.total,
-        products:cart.products,
+        products:cart.products
     });
+
+    if(!data) return;
+
+    session.closing_balance=data.closing_balance;
+
+    sessionStorage.setItem('session', JSON.stringify(session));
 
     clearCart();
     getProducts();
+    updateInfos();
 }
 
 //USER METHODS

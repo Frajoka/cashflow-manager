@@ -181,15 +181,17 @@ app.post("/addSale", async (req,res)=>{
         await client.query("BEGIN");
 
         //ADD sale placeholder
-        var result = await pool.query(
+        var result_sale = await pool.query(
             "INSERT INTO sales (session_id,payment_method,total_price) VALUES ($1,$2,$3) RETURNING *",[
             req.body.session_id,
             req.body.payment_method,
             0
         ]);
 
-        if(result.rows.length===0)
+        if(result_sale.rows.length===0)
             return res.status(401).json({error:"Failed to Add sale!"});
+
+        var sale = result_sale.rows[0];
 
         //Update Products stocks
         for(var i=0;i<req.body.products.length;i++){
@@ -220,8 +222,13 @@ app.post("/addSale", async (req,res)=>{
             if(result_sales.rows.length===0){
                 throw new Error("Failed to add Sale!");
             }
+
+            var item=result_sales.rows[0];
+
+            console.log('['+new Date().toISOString()+']',"ADD sale_item id:",item.id,"for", req.socket.remoteAddress.replace('::ffff:', ''));
         }
-        var result_sale=await client.query(
+
+        result_sale=await client.query(
             "UPDATE sales SET total_price=$1 WHERE id=$2 RETURNING *",[
             total,
             sale.id
@@ -230,11 +237,24 @@ app.post("/addSale", async (req,res)=>{
         if(result_sale.rows.length===0){
             throw new Error("Failed to set Total!");
         }
+
+        sale = result_sale.rows[0];
+
+        //UPDATE sesssion balance
+        var result_session=await pool.query("UPDATE sessions SET closing_balance=$1 WHERE id=$2 RETURNING closing_balance",[
+            sale.total_price,
+            req.body.session_id,
+        ]);
+
+        if(result_session.rows.length===0){
+            throw new Error("Failed to Update session balance!");
+        }
+        
+        var balance=result_session.rows[0];
+
         await client.query("COMMIT");
 
-        var sale = result_sale.rows[0];
-
-        res.status(201).json(sale);
+        res.status(201).json(balance);
 
         console.log('['+new Date().toISOString()+']',"ADD sale id:",sale.id,"for", req.socket.remoteAddress.replace('::ffff:', ''));
     }
