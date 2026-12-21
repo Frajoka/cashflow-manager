@@ -69,7 +69,7 @@
           </h3>
           <h3>
             Sales
-            <button type="button">Sales History</button> 
+            <button type="button" onclick="getSalesHistory()">Sales History</button> 
             <button type="button" onclick="addToCart()">Add to Sale</button>
             <fieldset id="finish-sale-fs" disabled>
               <button type="button" onclick="finishSale()">Finish Sale</button>
@@ -92,6 +92,15 @@
               <p>Total: $<span id="cart-total-span">0.00</span></p>
             </footer>
           </div>
+
+          <div id="sales-history-div">
+            <header>
+              <h3>Sales History</h3>
+              <button onclick="hideSalesHistory()">X</button>
+            </header>
+            <ul id="sales-history-ul"></ul>
+          </div>
+
           </details>
         </section> 
       <!--Now on ADMIN ONLY-->

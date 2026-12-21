@@ -67,6 +67,32 @@ app.get("/users", async (req,res)=>{
     console.log('['+new Date().toISOString()+']',"SENT users to", req.socket.remoteAddress.replace('::ffff:', ''));
 });
 
+//Send sales of session
+app.get("/sales", async (req,res)=>{
+    var result_sales=await pool.query(`SELECT 
+        sales.id,
+        sales.total_price,
+        sales.payment_method,
+        sales.timestamp,
+        sale_items.quantity,
+        sale_items.subtotal,
+        products.name
+        FROM sales 
+        JOIN sale_items ON sales.id=sale_items.sale_id
+        JOIN products ON sale_items.product_id=products.id
+        WHERE sales.session_id=$1`,[
+        req.query.session_id
+    ]);
+    
+    if(result_sales.rows.length===0)
+        return res.status(401).json({error:"No Sales Registered"});
+
+    var sales=result_sales.rows;
+
+    res.status(200).json(sales);
+
+    console.log('['+new Date().toISOString()+']',"SENT sales to", req.socket.remoteAddress.replace('::ffff:', ''));
+})
 
 //THE POSTS
 //LOGIN SYSTEM
@@ -285,5 +311,4 @@ app.post("/addSale", async (req,res)=>{
         client.release();
     }
 });
-
 export default app;

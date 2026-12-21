@@ -12,6 +12,8 @@ const price_input=document.querySelector("#product-price");
 const stock_input=document.querySelector("#product-stock");
 const finish_sale_fs = document.querySelector("#finish-sale-fs");
 const payment_method_select = document.querySelector("#payment-method");
+const sales_history_div = document.querySelector("#sales-history-div");
+const sales_history_ul = document.querySelector("#sales-history-ul");
 
 //Cart
 const cart_ul=document.querySelector("#cart-ul");
@@ -42,6 +44,8 @@ var cart={
     total:0,
     products:[]
 };
+
+var sales=[];
 
 //Show Current Time
 var clockInterval = setInterval(()=>{document.querySelector("#time").textContent=new Date().toLocaleTimeString();},1000);
@@ -353,6 +357,51 @@ async function finishSale(){
     clearCart();
     getProducts();
     updateInfos();
+}
+
+//Get Sales History
+async function getSalesHistory(){
+    var data = await apiRequest(`/sales?session_id=${session.id}`);
+    if(!data) return;
+
+    sales=data;
+
+    fillSalesHistory();
+}
+
+//Fill sales history <ul>
+function fillSalesHistory(){
+    if(sales.length==0) return;
+    
+    sales_history_ul.innerHTML='';
+
+    var prev_id=null;
+    for(const sale of sales){
+        if(sale.id!=prev_id){
+            var details=document.createElement("DETAILS");
+            var summary=document.createElement("SUMMARY");
+            summary.textContent=`${sale.timestamp} ${sale.total_price} ${sale.payment_method}`;
+            
+            details.appendChild(summary);
+            prev_id=sale.id;
+            var ul=document.createElement("UL");
+            details.appendChild(ul);
+            sales_history_ul.appendChild(details);
+        }
+        
+        var item=document.createElement("LI");
+        item.textContent=`${sale.quantity} ${sale.name} ${sale.subtotal}`;
+        ul.appendChild(item);
+        
+    }
+    sales_history_div.style.display="inline-block";
+    sales_history_ul.focus();
+}
+
+//Hide sales history <ul>
+function hideSalesHistory(){
+    sales_history_div.style.display="none";
+    sales_history_ul.innerHTML='';
 }
 
 //USER METHODS
