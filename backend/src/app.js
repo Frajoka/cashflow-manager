@@ -94,6 +94,21 @@ app.get("/sales", async (req,res)=>{
     console.log('['+new Date().toISOString()+']',"SENT sales to", req.socket.remoteAddress.replace('::ffff:', ''));
 })
 
+//SEND session history of user
+app.get("/sessionHistory", async (req,res)=>{
+    var result=await pool.query("SELECT * FROM sessions WHERE user_id=$1",[
+        req.query.user_id
+    ]);
+    
+    if(result.rows.length===0)
+        return res.status(401).json({error:"User Doesn't Exist!"});
+
+
+    res.status(200).json(result.rows);
+
+    console.log('['+new Date().toISOString()+']',"SENT sessions to", req.socket.remoteAddress.replace('::ffff:', ''));
+})
+
 //THE POSTS
 //LOGIN SYSTEM
 app.post("/login", async (req, res) => {

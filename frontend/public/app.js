@@ -13,6 +13,7 @@ const stock_input=document.querySelector("#product-stock");
 const finish_sale_fs = document.querySelector("#finish-sale-fs");
 const payment_method_select = document.querySelector("#payment-method");
 const sales_history_div = document.querySelector("#sales-history-div");
+
 const sales_history_ul = document.querySelector("#sales-history-ul");
 
 //Cart
@@ -25,6 +26,8 @@ const staff_name_input=document.querySelector("#staff-name");
 const staff_role_input=document.querySelector("#staff-role");
 const staff_active_input=document.querySelector("#staff-active");
 const active_span=document.querySelector("#active-or-inactive-span");
+const session_history_div = document.querySelector("#session-history-div");
+const session_history_ul=document.querySelector("#session-history-ul");
 
 //Lists
 const barcode_list=document.querySelector("#barcode-list");
@@ -35,6 +38,7 @@ var user=null;
 var session=null;
 var products=null;
 var users = null;
+var sessions = null
 
 var selected_product=null;
 var selected_user=null;
@@ -45,7 +49,7 @@ var cart={
     products:[]
 };
 
-var sales=[];
+var sales=null;
 
 //Show Current Time
 var clockInterval = setInterval(()=>{document.querySelector("#time").textContent=new Date().toLocaleTimeString();},1000);
@@ -417,14 +421,20 @@ async function getUsers(e){
 
         staff_list.innerHTML='';
 
+        session_history_div.style.display="none";
+
+        selected_user=null;
+        staff_name_input.value='';
+        staff_role_input.value='';
+        staff_active_input.value='';
+
         users.forEach(user=>{
             var option=document.createElement("OPTION");
             option.value=user.name;
             staff_list.appendChild(option);
         })
-
+        staff_name_input.focus();
     }
-
 }
 
 //Search user based on name
@@ -442,4 +452,31 @@ function searchUser(){
         staff_role_input.value='';
         staff_active_input.value='';
     }
+}
+
+//TODO : Get user session history
+async function getUserSessionHistory() {
+    var data = await apiRequest(`/sessionHistory?user_id=${selected_user.id}`);
+    if(!data) return;
+
+    sessions=data;
+
+    fillUserSessionHistory();
+}
+
+//Fill session history <ul>
+function fillUserSessionHistory(){
+    session_history_div.style.display="inline-block";
+    session_history_ul.innerHTML='';
+    for(const s of sessions){
+        var item=document.createElement("LI");
+        item.textContent=`${s.id} ${s.opened_at} ${s.is_closed?s.closed_at:'OPEN'}`;
+        session_history_ul.appendChild(item);
+    }
+}
+
+//Hide session history div
+function hideSessionHistory(){
+    session_history_div.style.display="none";
+    session_history_ul.innerHTML='';
 }

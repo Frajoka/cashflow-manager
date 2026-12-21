@@ -100,7 +100,6 @@
             </header>
             <ul id="sales-history-ul"></ul>
           </div>
-
           </details>
         </section> 
       <!--Now on ADMIN ONLY-->
@@ -123,9 +122,15 @@
 
           <datalist id="staff-list"></datalist>
 
-          <button type="button">Session History</button>
+          <button type="button" onclick="getUserSessionHistory()">Session History</button>
           <button type="button">Set as <span id="active-or-inactive-span">Active</span></button>
+          <div id="session-history-div">
+            <h3>Session History</h3>
+            <button onclick="hideSessionHistory()">X</button>
+            <ul id="session-history-ul"></ul>
+          </div>
         </details>
+        
         </div>
     </div>
     <script src="./app.js"></script>
