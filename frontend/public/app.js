@@ -411,30 +411,29 @@ function hideSalesHistory(){
 //USER METHODS
 
 //Get list of users
-async function getUsers(e){
-    if(e.target.open){
-        var data=await apiRequest("/users","GET");
-        
-        if(!data) return;
-        
-        users=data;
+async function getUsers(){
+    var data=await apiRequest("/users","GET");
+    
+    if(!data) return;
+    
+    users=data;
 
-        staff_list.innerHTML='';
+    fillStaff();
+}
 
-        session_history_div.style.display="none";
+//Fill staff list
+function fillStaff(){
+    staff_list.innerHTML='';
 
-        selected_user=null;
-        staff_name_input.value='';
-        staff_role_input.value='';
-        staff_active_input.value='';
+    session_history_div.style.display="none";
 
-        users.forEach(user=>{
-            var option=document.createElement("OPTION");
-            option.value=user.name;
-            staff_list.appendChild(option);
-        })
-        staff_name_input.focus();
-    }
+    users.forEach(user=>{
+        var option=document.createElement("OPTION");
+        option.value=user.name;
+        staff_list.appendChild(option);
+    })
+    staff_name_input.focus();
+    searchUser();
 }
 
 //Search user based on name
@@ -456,6 +455,7 @@ function searchUser(){
 
 //TODO : Get user session history
 async function getUserSessionHistory() {
+    if(!selected_user) return;
     var data = await apiRequest(`/sessionHistory?user_id=${selected_user.id}`);
     if(!data) return;
 
@@ -479,4 +479,14 @@ function fillUserSessionHistory(){
 function hideSessionHistory(){
     session_history_div.style.display="none";
     session_history_ul.innerHTML='';
+}
+
+//Switch user Activity
+async function setUserActiveInactive(){
+    if(!selected_user) return;
+    var data=await apiRequest("/setActiveInactive","PATCH",{
+        user_id:selected_user.id,
+        active:!selected_user.active
+    })
+    await getUsers();
 }

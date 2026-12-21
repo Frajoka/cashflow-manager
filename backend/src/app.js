@@ -191,6 +191,24 @@ app.patch("/addStock", async (req,res)=>{
     console.log('['+new Date().toISOString()+']',"UPDATE STOCK product id:",product.id,"for", req.socket.remoteAddress.replace('::ffff:', ''));
 });
 
+//Switch user Active/Inactive
+app.patch("/setActiveInactive", async (req,res)=>{
+    var result=await pool.query("UPDATE users SET active = $2 WHERE id=$1 RETURNING *",[
+        req.body.user_id,
+        req.body.active
+    ]);
+
+    if(result.rows.length===0)
+        return res.status(401).json({error:"Product doesn't exist!"});
+
+    var user = result.rows[0];
+
+    res.status(200).json(user);
+
+    console.log('['+new Date().toISOString()+']',"UPDATE ACTIVE user id:",req.body.user_id,"for", req.socket.remoteAddress.replace('::ffff:', ''));
+
+})
+
 //ADD New Product
 app.post("/addProduct", async (req,res)=>{
     var result=await pool.query(
