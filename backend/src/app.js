@@ -113,13 +113,11 @@ app.get("/sessionHistory", async (req,res)=>{
 //LOGIN SYSTEM
 app.post("/login", async (req, res) => {
 
-    //TODO: implement hash in password for information security
-    var result = await pool.query("SELECT * FROM users WHERE username=$1 AND password_hash=$2", [
-        req.body.username,
-        req.body.password
+    var result = await pool.query("SELECT * FROM users WHERE username=$1", [
+        req.body.username
     ]);
 
-    if (result.rows.length === 0)
+    if (result.rows.length === 0 || !(await bcrypt.compare(req.body.password, result.rows[0].password_hash)))
         return res.status(401).json({error:"Invalid username or password!"});
     
     if (!result.rows[0].active)

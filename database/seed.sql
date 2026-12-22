@@ -2,9 +2,9 @@ TRUNCATE TABLE sale_items,sales, products, sessions, users RESTART IDENTITY CASC
 
 -- Market staff: one active administrator, one active cashier, and one former cashier.
 INSERT INTO users (name, username, password_hash, role, active) VALUES
-    ('Mariana Oliveira', 'mariana.admin', '123', 'ADMIN', TRUE),
-    ('João Santos', 'joao.cashier', '123', 'OPERATOR', TRUE),
-    ('Carlos Souza', 'carlos.former', '123', 'OPERATOR', FALSE);
+    ('Mariana Oliveira', 'mariana.admin', '$2b$10$QVb.58IfM7BC8bApKiFSvOBA0DPbguk/dfLt2cJ3j.n1uhsQG0jM.', 'ADMIN', TRUE),
+    ('João Santos', 'joao.cashier', '$2b$10$QVb.58IfM7BC8bApKiFSvOBA0DPbguk/dfLt2cJ3j.n1uhsQG0jM.', 'OPERATOR', TRUE),
+    ('Carlos Souza', 'carlos.former', '$2b$10$QVb.58IfM7BC8bApKiFSvOBA0DPbguk/dfLt2cJ3j.n1uhsQG0jM.', 'OPERATOR', FALSE);
 
 -- Ten everyday grocery products with unique, fictitious EAN-13 barcodes.
 INSERT INTO products (name, barcode, price, stock) VALUES
