@@ -1,97 +1,482 @@
+/* Estilização desenvolvida com auxílio do GitHub Copilot; modelo de IA: não informado pelo ambiente. */
 :root {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #17211d;
-  background: #f2f6f3;
+  font-family: Arial, Helvetica, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  color: var(--color-text);
+  background: var(--color-background);
+
+  --color-background: #f3f6f4;
+  --color-surface: #ffffff;
+  --color-text: #23332b;
+  --color-border: #d7e1da;
+  --color-primary: #216b46;
 }
 
 * {
   box-sizing: border-box;
 }
 
+button {
+  min-height: 2.5rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 28%, var(--color-surface));
+  border-radius: 0.4rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+button:hover {
+  border-color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+}
+
+button:disabled,
+input:disabled,
+select:disabled {
+  border-color: var(--color-border);
+  background: color-mix(in srgb, var(--color-text) 7%, var(--color-surface));
+  color: color-mix(in srgb, var(--color-text) 55%, var(--color-surface));
+  cursor: not-allowed;
+}
+
+#finish-sale-fs:disabled button {
+  border-color: var(--color-border);
+  background: color-mix(in srgb, var(--color-text) 7%, var(--color-surface));
+  color: color-mix(in srgb, var(--color-text) 55%, var(--color-surface));
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+input {
+  width: 100%;
+  min-height: 2.65rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 28%, var(--color-surface));
+  border-radius: 0.4rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+input::placeholder {
+  color: color-mix(in srgb, var(--color-text) 62%, var(--color-surface));
+}
+
+input:disabled,
+select:disabled,
+fieldset:disabled {
+  border-color: var(--color-border);
+  background: color-mix(in srgb, var(--color-text) 7%, var(--color-surface));
+  color: color-mix(in srgb, var(--color-text) 55%, var(--color-surface));
+  cursor: not-allowed;
+}
+
+fieldset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  margin: 0.5rem 0;
+  padding: 0.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.85rem 0;
+  color: var(--color-text);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+details {
+  margin: 1rem 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.55rem;
+  background: var(--color-surface);
+}
+
+summary {
+  display: list-item;
+  width: fit-content;
+  min-height: 2.75rem;
+  padding: 0.55rem 0;
+  color: var(--color-primary);
+  cursor: pointer;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
 body {
   display: grid;
   min-height: 100vh;
   margin: 0;
-  padding: 1.5rem;
+  padding: 2rem 1.25rem;
   place-items: center;
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#loading-div {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  padding: 2rem;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  text-align: center;
+}
+
+.login-container,
+.dashboard-container {
+  width: min(100%, 70rem);
+  margin: 0 auto;
+}
+
+.dashboard-container {
+  display: none;
 }
 
 .login-container {
-  width: min(100%, 24rem);
+  width: min(100%, 25rem);
+  margin: auto;
   padding: 2rem;
-  border: 1px solid #dce7df;
-  border-radius: 1rem;
-  background: #fff;
-  box-shadow: 0 1rem 2.5rem rgb(28 54 39 / 10%);
+  border: 1px solid var(--color-border);
+  border-radius: 0.65rem;
+  background: var(--color-surface);
+  box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--color-text) 7%, transparent);
 }
 
 .login-container h1 {
   margin: 0 0 1.5rem;
-  color: #145c3b;
-  font-size: 1.75rem;
-  line-height: 1.2;
+  color: var(--color-primary);
+  font-size: 1.65rem;
 }
 
 .login-container label {
-  display: block;
   margin: 1rem 0 0.4rem;
-  font-size: 0.9rem;
-  font-weight: 600;
 }
 
-.login-container input {
-  width: 100%;
-  min-height: 2.75rem;
-  padding: 0.65rem 0.75rem;
-  border: 1px solid #bdcbc1;
-  border-radius: 0.5rem;
-  background: #fff;
-  color: inherit;
-  font: inherit;
-}
-
-.login-container input::placeholder {
-  color: #728078;
-}
-
-.login-container input:focus-visible {
-  border-color: #16834f;
-  outline: 3px solid rgb(22 131 79 / 18%);
-  outline-offset: 1px;
-}
-
-.login-container button {
-  width: 100%;
-  min-height: 2.75rem;
-  margin-top: 1.5rem;
-  padding: 0.65rem 1rem;
-  border: 0;
-  border-radius: 0.5rem;
-  background: #16834f;
-  color: #fff;
-  cursor: pointer;
-  font: inherit;
-  font-weight: 700;
-  transition: background-color 150ms ease;
-}
-
-.login-container button:hover {
-  background: #116b40;
-}
-
-.login-container button:focus-visible {
-  outline: 3px solid #145c3b;
-  outline-offset: 3px;
-}
-
-.dashboard-container{
+.login-container br {
   display: none;
 }
 
-@media (max-width: 24rem) {
+#loginButton {
+  width: 100%;
+  margin-top: 1.25rem;
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+#loginButton:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 82%, var(--color-text));
+  background: color-mix(in srgb, var(--color-primary) 82%, var(--color-text));
+}
+
+.dashboard-container {
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.65rem;
+  background: var(--color-surface);
+  box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--color-text) 7%, transparent);
+  vertical-align: top;
+}
+
+.dashboard-container > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dashboard-container > header h1 {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--color-primary);
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+}
+
+.session_info {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 1rem;
+  max-width: 39rem;
+}
+
+.session_info p {
+  margin: 0;
+  color: color-mix(in srgb, var(--color-text) 62%, var(--color-surface));
+  font-size: 0.86rem;
+}
+
+.session_info p:last-child {
+  grid-column: 1 / -1;
+  margin-top: 0.25rem;
+  color: var(--color-primary);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+#closeButton {
+  flex: 0 0 auto;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+#closeButton:hover,
+#sales-history-div header button:hover,
+#session-history-div > button:hover,
+#clear-cart-btn:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 82%, var(--color-text));
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.dashboard-container > hr {
+  display: none;
+}
+
+.dashboard-container section,
+.admin-only-container {
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.55rem;
+  background: color-mix(in srgb, var(--color-background) 60%, var(--color-surface));
+}
+
+.dashboard-container section > h3,
+.admin-only-container > h2 {
+  margin: 0 0 0.75rem;
+  color: var(--color-text);
+  font-size: 1.15rem;
+}
+
+details > label {
+  display: inline-grid;
+  width: min(100%, 13rem);
+  margin: 0.5rem 0.75rem 0.75rem 0;
+  vertical-align: top;
+}
+
+details h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.25rem 0 0.65rem;
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+#finish-sale-fs button,
+#loginButton,
+.admin-only-button {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+#finish-sale-fs button:hover,
+.admin-only-button:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 82%, var(--color-text));
+  background: color-mix(in srgb, var(--color-primary) 82%, var(--color-text));
+}
+
+select {
+  min-height: 2.5rem;
+  padding: 0.5rem 2rem 0.5rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 28%, var(--color-surface));
+  border-radius: 0.4rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+#cart-header,
+#sales-history-div > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+#cart-header h3,
+#sales-history-div h3 {
+  margin: 0.5rem 0;
+}
+
+#cart-ul,
+#sales-history-ul,
+#session-history-ul {
+  margin: 0.75rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+#cart-ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#cart-ul li,
+#sales-history-ul li,
+#session-history-ul li {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+#session-history-ul li {
+  display: grid;
+  grid-template-columns: minmax(2.5rem, 0.55fr) minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: 0.65rem;
+}
+
+#session-history-ul li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#session-history-ul li:first-child {
+  background: color-mix(in srgb, var(--color-background) 70%, var(--color-surface));
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+#cart-ul li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  white-space: pre-wrap;
+  tab-size: 4;
+}
+
+#cart-ul button,
+#sales-history-div header button,
+#session-history-div > button {
+  min-width: 2.5rem;
+}
+
+#cart-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  padding-top: 0.5rem;
+  color: color-mix(in srgb, var(--color-text) 62%, var(--color-surface));
+  font-weight: 600;
+}
+
+#cart-footer p {
+  margin: 0.35rem 0;
+}
+
+#cart-footer p:last-child {
+  color: var(--color-primary);
+}
+
+#sales-history-div,
+#session-history-div {
+  margin-top: 1rem;
+  padding: 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.45rem;
+  background: var(--color-surface);
+  vertical-align: top;
+}
+
+#sales-history-ul details {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+}
+
+#sales-history-ul summary {
+  min-height: 2.25rem;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 52rem) {
+  body {
+    padding: 1rem 0.75rem;
+  }
+
+  .dashboard-container {
+    padding: 1rem;
+  }
+
+  .dashboard-container > header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .session_info {
+    flex: none;
+    max-width: none;
+  }
+
+  #closeButton {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 34rem) {
   .login-container {
+    margin: auto;
     padding: 1.5rem;
+  }
+
+  .session_info {
+    grid-template-columns: 1fr;
+  }
+
+  .session_info p:last-child {
+    grid-column: auto;
+  }
+
+  .dashboard-container section,
+  .admin-only-container {
+    padding: 0.9rem;
+  }
+
+  details {
+    padding: 0.8rem;
+  }
+
+  fieldset,
+  #cart-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  #cart-footer {
+    gap: 0.2rem;
   }
 }
