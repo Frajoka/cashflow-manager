@@ -468,9 +468,27 @@ async function getUserSessionHistory() {
 function fillUserSessionHistory(){
     session_history_div.style.display="inline-block";
     session_history_ul.innerHTML='';
+    var header=document.createElement("LI");
+    for(const label of ["ID", "Opened", "Closed", "Balance / Status"]){
+        var cell=document.createElement("SPAN");
+        cell.textContent=label;
+        header.appendChild(cell);
+    }
+    session_history_ul.appendChild(header);
+
     for(const s of sessions){
         var item=document.createElement("LI");
-        item.textContent=`${s.id} ${s.opened_at} ${s.is_closed?s.closed_at:'OPEN'}`;
+        var openedDate=new Date(s.opened_at);
+        var closedDate=s.closed_at ? new Date(s.closed_at) : null;
+        var openedAt=`${openedDate.toLocaleDateString(undefined)} ${openedDate.toLocaleTimeString(undefined)}`;
+        var closedAt=closedDate ? `${closedDate.toLocaleDateString(undefined)} ${closedDate.toLocaleTimeString(undefined)}` : "-";
+        var balanceOrStatus=!s.is_closed ? "OPEN" : s.closing_balance == null ? "-" : `$${Number(s.closing_balance).toFixed(2)}`;
+
+        for(const value of [s.id, openedAt, closedAt, balanceOrStatus]){
+            var cell=document.createElement("SPAN");
+            cell.textContent=value;
+            item.appendChild(cell);
+        }
         session_history_ul.appendChild(item);
     }
 }
